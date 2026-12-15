@@ -1,0 +1,21 @@
+{
+  "pine_gulch_2020": {
+    "label": "Pine Gulch Fire, Colorado (2020)",
+    "bbox": [-108.86, 39.23, -108.21, 39.59],
+    "start": "2020-07-31",
+    "end": "2020-09-23",
+    "reference": "data/reference/pine_gulch_2020_mtbs.geojson",
+    "official_acres": 138178,
+    "official_source": "MTBS burned-area boundary"
+  },
+  "first_point_2026": {
+    "label": "First Point Fire, Florida (2026)",
+    "point": [-80.868, 27.097],
+    "radius_km": 12,
+    "start": "2026-02-12",
+    "end": "2026-02-14",
+    "reference": null,
+    "official_acres": 8612,
+    "official_source": "NIFC WFIGS incident size (ICS-209)"
+  }
+}

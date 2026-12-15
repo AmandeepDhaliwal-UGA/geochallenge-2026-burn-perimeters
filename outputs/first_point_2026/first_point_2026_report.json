@@ -1,0 +1,53 @@
+{
+  "fire": "first_point_2026",
+  "inputs": {
+    "label": "First Point Fire, Florida (2026)",
+    "point": [
+      -80.868,
+      27.097
+    ],
+    "radius_km": 12,
+    "start": "2026-02-12",
+    "end": "2026-02-14",
+    "reference": null,
+    "official_acres": 8612,
+    "official_source": "NIFC WFIGS incident size (ICS-209)"
+  },
+  "results": {
+    "pre_dates": [
+      "2026-02-06",
+      "2026-02-08",
+      "2026-02-11"
+    ],
+    "post_dates": [
+      "2026-02-16",
+      "2026-02-18",
+      "2026-02-21"
+    ],
+    "offset": 0.011,
+    "noise": 0.0183,
+    "otsu": 0.0697,
+    "core_thr": 0.15,
+    "grow_thr": 0.0549,
+    "burned_acres": 6730.0183,
+    "perimeter_acres": 7822.8494
+  },
+  "validation": null,
+  "params": {
+    "resolution_m": 20.0,
+    "pre_days": 60,
+    "post_days": 45,
+    "max_scene_cloud": 40.0,
+    "n_dates": 3,
+    "border_frac": 0.08,
+    "core_min": 0.15,
+    "core_max": 0.44,
+    "noise_k": 3.0,
+    "grow_floor": 0.05,
+    "mmu_ha": 4.0,
+    "min_frag_frac": 0.01,
+    "smooth_m": 40.0,
+    "simplify_m": 20.0,
+    "fill_island_ha": 50.0
+  }
+}

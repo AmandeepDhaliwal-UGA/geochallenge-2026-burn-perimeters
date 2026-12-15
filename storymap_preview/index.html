@@ -1,0 +1,331 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burn perimeters StoryMap</title>
+<meta name="claude:search" content="A long-form story page, laid out like an ArcGIS StoryMap, describing an automated workflow that maps wildfire burn perimeters from Sentinel-2 imagery. It shows before and after satellite maps with a swipe slider, a burn severity map, a seven-step workflow diagram, parameter tables and validation charts. Also known as a project brief, technical story map or competition submission draft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#161616,#ecebe7);--mute:light-dark(#5f5f5b,#a3a29d);--rule:light-dark(#161616,#ecebe7);--plane:light-dark(#efeeea,#1b1b1a);--red:#e4002b;--fig:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-weight:650;line-height:1.1;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(34px,5.6vw,64px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:18px}
+h3{font-size:20px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);border-top:3px solid var(--rule);padding-top:22px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.5}
+.mute{color:var(--mute)}
+small,.cap{font-size:13.5px;color:var(--mute);line-height:1.45}
+figure{margin:22px 0 0}
+figure img{background:var(--fig)}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:8px;max-width:80ch}
+/* cover */
+.cover{position:relative;background:#161616;color:#fff}
+.cover img{width:100%;height:min(62vh,640px);object-fit:cover}
+.cover .t{padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(28px,4vw,52px);max-width:1240px;margin:0 auto}
+.cover .k{color:#ff9aa9;font-weight:600;margin-bottom:12px;font-size:15px}
+.cover p{color:#d9d8d4;max-width:60ch}
+.cover .by{font-size:14px;color:#a9a8a3;margin-top:18px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--plane)}
+nav .scroll{display:flex;gap:22px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto;font-size:14.5px;font-weight:600;white-space:nowrap}
+nav a{flex:none;text-decoration:none;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+@media(max-width:900px){nav{position:static}}
+.scroll{overflow-x:auto}
+/* figures */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--rule)}
+.nums div{padding:18px 18px 18px 0;border-right:1px solid var(--plane)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-size:clamp(38px,5vw,64px);font-variation-settings:"wdth" 75;font-weight:800;line-height:1}
+.nums b.r{color:var(--red)}
+.nums span{font-size:14px;color:var(--mute);display:block;margin-top:8px;max-width:22ch}
+@media(max-width:720px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{border-right:0;border-bottom:1px solid var(--plane)}}
+/* steps */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--plane)}
+.steps li>b{font-size:34px;font-variation-settings:"wdth" 75;line-height:1}
+.steps li.hot>b{color:var(--red)}
+.steps h3{margin:0 0 4px;font-size:18px}
+.steps p{margin:0;color:var(--mute)}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--plane);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--rule)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* swipe */
+.swipe{position:relative;overflow:hidden;background:#161616;touch-action:pan-y;margin-top:22px}
+.swipe img{width:100%;height:auto}
+.swipe .top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.swipe .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px #0006;pointer-events:none}
+.swipe .lab{position:absolute;bottom:12px;font-size:13px;font-weight:700;background:#161616cc;color:#fff;padding:4px 8px}
+.swipe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.swipe:focus-within .bar{background:var(--red)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:720px){.pair{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:0;border:2px solid var(--rule);width:max-content;max-width:100%;margin-top:18px}
+.tabs button{font:600 15px "Archivo",sans-serif;padding:10px 16px;min-height:44px;background:transparent;color:var(--ink);border:0;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+pre{background:#161616;color:#f1f0ec;padding:16px;font:14px/1.5 ui-monospace,Consolas,monospace;margin:10px 0 0;overflow-x:auto}
+.code{position:relative}
+.code button{position:absolute;top:8px;right:8px;font:600 13px "Archivo",sans-serif;background:#fff;color:#161616;border:0;padding:6px 10px;min-height:32px;cursor:pointer}
+.blank{border-bottom:1.5px dashed var(--mute);color:var(--mute);padding:0 4px}
+.note{border-left:3px solid var(--red);padding:4px 0 4px 14px;margin:18px 0}
+footer{background:#161616;color:#cfcec9;font-size:14px}
+footer h2{color:#fff}
+.refs li{margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--plane)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="cover">
+  <img src="img/pine_gulch_2020_hero.jpg" alt="Sentinel-2 true-colour image of the Pine Gulch burn scar north of Grand Junction, Colorado, with the mapped perimeter drawn in red">
+  <div class="t">
+    <div class="k">2026 ASPRS GeoChallenge</div>
+    <h1>From two satellite images to one fire line</h1>
+    <p class="lead" style="margin-top:16px">An automated Sentinel-2 workflow that turns before-and-after imagery into a clean, validated burn perimeter, using the same settings for every fire.</p>
+    <div class="by">UGA–NC State GeoChallenge Team · Amandeep Kaur Dhaliwal (University of Georgia, point of contact) · Titilayo Tajudeen (North Carolina State University)</div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#summary">Summary</a><a href="#workflow">Workflow</a><a href="#example">Reproducible example</a><a href="#florida">Second fire</a><a href="#thresholds">Automatic thresholds</a><a href="#validation">Validation</a><a href="#use">How to use it</a><a href="#limits">Limitations</a><a href="#code">Code and data</a>
+</div></nav>
+
+<main>
+<section class="band" id="summary"><div class="wrap">
+  <div class="split">
+    <h2>The problem</h2>
+    <div>
+      <p class="lead">Fire crews, utilities, insurers and land managers all ask the same first question after a wildfire: where exactly did it burn?</p>
+      <p>A burn index such as dNBR shows where vegetation changed, but a raster of change is not a perimeter. Someone still has to pick a threshold, remove speckle, deal with water and clouds, and draw a boundary that holds up. That step is usually done by hand, per fire, and the threshold that works in Colorado conifer rarely works in a Florida marsh.</p>
+      <p>We built a workflow that makes those decisions from the imagery itself. A user gives it an area and the fire dates; it returns a perimeter polygon, its acreage, and a report of every value it used. We developed it on two contrasting fires and ran both with identical settings.</p>
+      <p>For the Pine Gulch Fire the mapped perimeter agrees with the MTBS boundary at an intersection-over-union of 0.87 and encloses 126,030 acres, 8.8% less than MTBS. For the First Point Fire it encloses 7,823 acres against a reported 8,612 (9.2% less).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="workflow" style="background:var(--plane)"><div class="wrap">
+  <div class="split">
+    <h2>Workflow</h2>
+    <div><p>Seven steps, no manual thresholds. Step 4 is where most burn-mapping workflows need a person; here it runs on statistics from each scene.</p><p>The processing chain is written in Python and reads Sentinel-2 Level-2A data directly from the Microsoft Planetary Computer, so nothing has to be downloaded by hand.</p></div>
+  </div>
+  <figure><img src="img/workflow_diagram.jpg" alt="Seven-step workflow diagram from imagery search to validation and export"><figcaption>Figure 1. Processing chain. All steps run in Python against the Microsoft Planetary Computer STAC catalogue.</figcaption></figure>
+
+  <h3 style="margin-top:44px">Parameters</h3>
+  <p class="mute">Every value below is a default. None was changed between fires.</p>
+  <table class="stack">
+    <thead><tr><th>Step</th><th>Parameter</th><th>Value</th><th>Why</th></tr></thead>
+    <tbody id="params"></tbody>
+  </table>
+</div></section>
+
+<section class="band" id="example"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2>Reproducible example: Pine Gulch Fire, Colorado</h2>
+      <p class="mute">Ignited by lightning on 31 July 2020 north of Grand Junction; contained 23 September 2020.</p>
+    </div>
+    <div>
+      <table class="stack">
+        <thead><tr><th>Input</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Area of interest</td><td class="n">−108.86, 39.23 to −108.21, 39.59 (WGS84)</td></tr>
+          <tr><td>Fire start / end</td><td class="n">2020-07-31 / 2020-09-23</td></tr>
+          <tr><td>Pre-fire dates used</td><td class="n">2020-07-18, 07-23, 07-28</td></tr>
+          <tr><td>Post-fire dates used</td><td class="n">2020-09-26, 10-01, 10-06</td></tr>
+          <tr><td>Imagery</td><td>Sentinel-2 Level-2A, bands B8A and B12 at 20 m</td></tr>
+          <tr><td>Thresholds found</td><td class="n">offset +0.025, noise 0.054, core 0.335, grow 0.161</td></tr>
+          <tr><td>Output</td><td class="n">123,328 burned acres; 126,030 acres inside the perimeter</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="swipe" id="sw" style="--x:50%">
+    <img src="img/pine_gulch_2020_2_postfire.jpg" alt="Post-fire Sentinel-2 composite of Pine Gulch, late September to early October 2020">
+    <img class="top" src="img/pine_gulch_2020_1_prefire.jpg" alt="Pre-fire Sentinel-2 composite of Pine Gulch, July 2020">
+    <span class="lab" style="left:12px">Before</span><span class="lab" style="right:12px">After</span>
+    <div class="bar"></div>
+    <input type="range" id="swr" min="0" max="100" value="50" aria-label="Swipe between before and after images">
+  </div>
+  <p class="cap" style="margin-top:8px">Drag across the image to compare July 2020 with early October 2020.</p>
+
+  <div class="tabs" role="group" aria-label="Pine Gulch result layer">
+    <button id="t-dnbr" aria-pressed="true">Burn severity (dNBR)</button>
+    <button id="t-per" aria-pressed="false">Perimeter vs MTBS</button>
+  </div>
+  <figure style="margin-top:12px"><img id="pgimg" src="img/pine_gulch_2020_3_dnbr.jpg" alt="dNBR map of Pine Gulch"><figcaption id="pgcap">Figure 2. Offset-corrected dNBR. Grey is little change; deep red is severe burn.</figcaption></figure>
+
+  <h3>Outputs</h3>
+  <table class="stack">
+    <thead><tr><th>File</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td>pine_gulch_2020_perimeter.geojson / .gpkg</td><td>Perimeter polygon with burned acres, acres inside the perimeter, threshold and image dates as attributes</td></tr>
+      <tr><td>pine_gulch_2020_dNBR.tif</td><td>Offset-corrected dNBR, 20 m, UTM zone 12N, compressed GeoTIFF</td></tr>
+      <tr><td>pine_gulch_2020_report.json</td><td>Every parameter, computed threshold, image date and validation score for this run</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band" id="florida" style="background:var(--plane)"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2>Same settings, different world: First Point Fire, Florida</h2>
+      <p class="mute">Discovered 12 February 2026, about one mile southeast of Buckhead Ridge on the north-west shore of Lake Okeechobee.</p>
+    </div>
+    <div>
+      <p>Pine Gulch burned pinyon-juniper and oak on steep terrain. First Point burned flat marsh and prairie beside open water. The burn signal is weaker here (most burned pixels sit below dNBR 0.3) and the lake is a large dark surface that can be mistaken for burn.</p>
+      <p>We supplied only the reported point of origin and a 12 km radius. The water mask removed the lake, the noise-based grow threshold dropped to 0.055 to match the quieter background, and the perimeter stopped where the fire did: at the levee and the road that frame the burned block.</p>
+      <p>Developing on this fire changed the method. Our first version chose the clearest images in each window, which for Florida meant an "after" image four weeks later; the marsh had already greened up and we mapped only 1,334 acres. We now always take the clear dates nearest the fire.</p>
+    </div>
+  </div>
+  <div class="pair" style="margin-top:26px">
+    <figure><img src="img/first_point_2026_3_dnbr.jpg" alt="dNBR map of the First Point fire"><figcaption>Figure 3. dNBR, 16–21 February 2026 against 6–11 February 2026.</figcaption></figure>
+    <figure><img src="img/first_point_2026_4_perimeter.jpg" alt="Mapped perimeter of the First Point fire on the post-fire image"><figcaption>Figure 4. Mapped perimeter (red). 6,730 burned acres; 7,823 acres inside the perimeter. The straight seam across the image is the boundary between two satellite passes in the composite.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="thresholds"><div class="wrap">
+  <div class="split">
+    <h2>Why the thresholds travel</h2>
+    <div>
+      <p>A single dNBR cut-off cannot serve both fires. Pine Gulch has a clear second peak of severely burned pixels; First Point has only a long shoulder. So the workflow uses two thresholds, both measured from the scene:</p>
+      <p><b>Core.</b> Otsu's method splits the dNBR histogram into "changed" and "unchanged". The result is held between 0.15 and 0.44 so a scene with little burn cannot push it to an absurd value. Core patches smaller than 4 ha are discarded, so a few noisy pixels cannot start a burn.</p>
+      <p><b>Grow.</b> From each core patch the burn spreads into connected pixels whose dNBR is more than three times the background noise, measured in the outer 8% of the scene. In Colorado, late-summer drying raised that noise and the grow threshold to 0.161; in Florida it was 0.055. Pixels that change for other reasons, such as grass curing on a distant hillside, are ignored unless they touch the burn.</p>
+    </div>
+  </div>
+  <figure><img src="img/thresholds_histogram.jpg" alt="Histograms of dNBR for both fires with core and grow thresholds marked"><figcaption>Figure 5. dNBR distribution for each fire (log scale). Red: burn core. Orange: low-severity burn added by growth. Grey: unburned.</figcaption></figure>
+</div></section>
+
+<section class="band" id="validation" style="background:var(--plane)"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2>Validation</h2>
+      <p class="mute">Pine Gulch is scored pixel by pixel against the MTBS burned-area boundary. First Point has no published perimeter yet, so it is checked against the incident size reported to NIFC.</p>
+    </div>
+    <div>
+      <table class="stack">
+        <thead><tr><th>Measure</th><th>Pine Gulch</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>IoU</td><td class="n">0.873</td><td>Overlap divided by combined area</td></tr>
+          <tr><td>F1 score</td><td class="n">0.932</td><td>Balance of the two rows below</td></tr>
+          <tr><td>Precision</td><td class="n">0.988</td><td>98.8% of what we mapped is inside the MTBS boundary</td></tr>
+          <tr><td>Recall</td><td class="n">0.882</td><td>We captured 88.2% of the MTBS burned area</td></tr>
+          <tr><td>Hausdorff distance</td><td class="n">5,086 m</td><td>Largest gap between the two boundary lines</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <figure><img src="img/validation.jpg" alt="Bar charts of agreement scores and area comparison for both fires"><figcaption>Figure 6. Left: agreement with MTBS. Right: area inside our perimeter compared with the official size.</figcaption></figure>
+  <p style="margin-top:22px">Our map is conservative: when it disagrees with MTBS it is almost always by leaving something out. Part of that gap is timing. MTBS mapped Pine Gulch as an extended assessment from Landsat imagery taken in August 2021, almost a year later, when delayed tree mortality had become visible. Our map uses images from the first two weeks after containment, which is when responders need it. The largest single miss is a lobe at the southern tip (visible in the perimeter view above).</p>
+</div></section>
+
+<section class="band" id="use"><div class="wrap">
+  <div class="split">
+    <h2>How a non-specialist uses it</h2>
+    <div>
+      <p class="lead">Three things to provide, one command, one map file back.</p>
+      <ol class="steps">
+        <li><b>1</b><div><h3>Say where</h3><p>A bounding box, or the fire's point of origin and a search radius large enough to include unburned land around it.</p></div></li>
+        <li><b>2</b><div><h3>Say when</h3><p>The start date, and the containment date if known. If not, the workflow assumes seven days.</p></div></li>
+        <li><b>3</b><div><h3>Open the result</h3><p>Drag the GeoJSON or GeoPackage into ArcGIS Online or ArcGIS Pro. The acreage and image dates are in the attribute table; the full record is in the report file.</p></div></li>
+      </ol>
+      <div class="code"><button id="cp">Copy</button><pre id="cmd">python run_fire.py --name my_fire --point -80.868 27.097 --radius-km 12 --start 2026-02-12 --end 2026-02-14</pre></div>
+      <p class="cap" style="margin-top:8px">The same function is the natural unit for an ENVI Agent or GeoAgent tool: its inputs are a location and two dates, and it returns a feature layer plus a JSON audit record.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="limits" style="background:var(--plane)"><div class="wrap">
+  <div class="split">
+    <h2>Assumptions and limitations</h2>
+    <div>
+      <ul id="lims"></ul>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" id="code"><div class="wrap">
+  <div class="split" style="border-top-color:#cfcec9">
+    <h2>Code, data and references</h2>
+    <div>
+      <p>Code repository: <span class="blank" style="color:#a9a8a3">add GitHub link</span> · burnperim.py (workflow), run_fire.py (command line), burn_perimeter_workflow.ipynb (both fires, executed), make_figures.py (all figures in this story).</p>
+      <p>Imagery: Copernicus Sentinel-2 Level-2A, accessed through the Microsoft Planetary Computer. Reference perimeter: Monitoring Trends in Burn Severity (MTBS), USDA Forest Service / USGS. Incident records: NIFC Wildland Fire Interagency Geospatial Services (WFIGS).</p>
+      <ul class="refs">
+        <li>Eidenshink, J., et al. (2007). A project for monitoring trends in burn severity. <i>Fire Ecology</i>, 3(1), 3–21.</li>
+        <li>Key, C. H., &amp; Benson, N. C. (2006). Landscape assessment: ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. USDA Forest Service, RMRS-GTR-164-CD.</li>
+        <li>Otsu, N. (1979). A threshold selection method from gray-level histograms. <i>IEEE Transactions on Systems, Man, and Cybernetics</i>, 9(1), 62–66.</li>
+      </ul>
+      <p style="margin-top:22px;color:#a9a8a3">Prepared for the 2026 ASPRS GeoChallenge, sponsored by NV5.</p>
+    </div>
+  </div>
+</div></footer>
+
+<script>
+{
+const steps=[
+ ["Find imagery","The three clear Sentinel-2 dates closest before the fire start and closest after the fire end (scene cloud below 40%)."],
+ ["Mask and composite","Remove cloud, cirrus, snow and saturated pixels with the Scene Classification Layer, then take the median of each period."],
+ ["Burn index","NBR from B8A and B12; dNBR is pre minus post, corrected by the median change of the unburned border."],
+ ["Automatic threshold","Otsu finds the burn core; it grows into connected pixels above three times the scene's background noise."],
+ ["Clean up","Mask water, open and close the burn mask, drop patches under 4 ha and fragments under 1% of the total."],
+ ["Perimeter","Vectorise, smooth by 40 m out and in, simplify to 20 m, fill unburned islands smaller than 50 ha."],
+ ["Validate and export","Score against a reference if one exists; write GeoJSON, GeoPackage, GeoTIFF and a JSON report."]];
+
+
+const params=[
+ ["1","Pre-fire window","60 days","Long enough to find three clear dates in most climates"],
+ ["1","Post-fire window","45 days from end","Earliest clear dates first, before regrowth"],
+ ["1","Dates per composite","3","Median of three removes most residual cloud and shadow"],
+ ["2","Resolution","20 m","Native resolution of B8A and B12"],
+ ["3","Border ring for offset","outer 8% of the scene","Assumed mostly unburned; sets offset and noise"],
+ ["4","Core threshold","Otsu, held to 0.15–0.44","Scene-specific; the bounds follow USGS severity classes"],
+ ["4","Grow threshold","3 × background noise, at least 0.05","Separates burn from normal seasonal change"],
+ ["5","Minimum mapping unit","4 ha","Removes speckle and isolated false positives"],
+ ["6","Smoothing / simplification","40 m / 20 m","Removes pixel stair-steps without moving the line"],
+ ["6","Islands filled","smaller than 50 ha","Keeps large unburned refugia as holes"]];
+document.getElementById('params').innerHTML=params.map(r=>`<tr>${r.map((c,i)=>`<td${i===2?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('');
+
+const lims=[
+ "Needs at least one clear Sentinel-2 date before and after the fire. Persistent cloud or smoke delays the product rather than degrading it.",
+ "The area of interest must include unburned land around the fire; the border ring is used to measure offset and noise.",
+ "Herbaceous fuels such as Florida marsh give a weak dNBR signal and recover within weeks, so light burns at the edge can be missed.",
+ "For First Point the Otsu value (0.07) fell below the 0.15 floor and the floor was used. Small, low-severity fires will often run on the floor.",
+ "Validation for First Point is area-only until an official polygon is published.",
+ "Composites can show seams where satellite passes meet; these affect the picture more than the burn mask, because NBR is computed for each date before the median is taken.",
+ "Not yet tested on fires in snow, cropland or urban interface, where other land-cover changes can look like burn."];
+document.getElementById('lims').innerHTML=lims.map(l=>`<li style="margin-bottom:10px">${l}</li>`).join('');
+
+const sw=document.getElementById('sw'),swr=document.getElementById('swr');
+swr.addEventListener('input',()=>sw.style.setProperty('--x',swr.value+'%'));
+
+const img=document.getElementById('pgimg'),cap=document.getElementById('pgcap'),a=document.getElementById('t-dnbr'),b=document.getElementById('t-per');
+const show=p=>{a.setAttribute('aria-pressed',!p);b.setAttribute('aria-pressed',p);
+ img.src=p?'img/pine_gulch_2020_4_perimeter.jpg':'img/pine_gulch_2020_3_dnbr.jpg';
+ img.alt=p?'Mapped perimeter of Pine Gulch with the MTBS boundary':'dNBR map of Pine Gulch';
+ cap.textContent=p?'Figure 2. Our perimeter (red) and the MTBS boundary (white dashed) on the post-fire image.':'Figure 2. Offset-corrected dNBR. Grey is little change; deep red is severe burn.'};
+a.addEventListener('click',()=>show(false));b.addEventListener('click',()=>show(true));
+
+document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select and copy'}});
+}
+</script>
+</body>
+</html>
+
