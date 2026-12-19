@@ -246,7 +246,7 @@ footer h2{color:#fff}
         <li><b>2</b><div><h3>Say when</h3><p>The start date, and the containment date if known. If not, the workflow assumes seven days.</p></div></li>
         <li><b>3</b><div><h3>Open the result</h3><p>Drag the GeoJSON or GeoPackage into ArcGIS Online or ArcGIS Pro. The acreage and image dates are in the attribute table; the full record is in the report file.</p></div></li>
       </ol>
-      <div class="code"><button id="cp">Copy</button><pre id="cmd">python run_fire.py --name my_fire --point -80.868 27.097 --radius-km 12 --start 2026-02-12 --end 2026-02-14</pre></div>
+      <div class="code"><button id="cp">Copy</button><pre id="cmd">python run_fire.py my_fire --point -80.868 27.097 --radius-km 12 --start 2026-02-12 --end 2026-02-14</pre></div>
       <p class="cap" style="margin-top:8px">The same function is the natural unit for an ENVI Agent or GeoAgent tool: its inputs are a location and two dates, and it returns a feature layer plus a JSON audit record.</p>
     </div>
   </div>
